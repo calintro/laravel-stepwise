@@ -1,0 +1,19 @@
+/target
+**/*.rs.bk
+*.pdb
+
+# Frontend dependencies & logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Environment & IDE
+.env
+.env.local
+.DS_Store
+.vscode/
+.idea/
+
+# Keep built frontend assets in dist/ tracked for crate publishing if desired,
+# or build cleanly in CI/release before `cargo publish`.
