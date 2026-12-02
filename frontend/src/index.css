@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic surface tokens. Declared `inline` so the `dark` class can swap the
+   underlying variables without duplicating utility definitions. */
+@theme inline {
+  --color-canvas: var(--sw-canvas);
+  --color-surface: var(--sw-surface);
+  --color-raised: var(--sw-raised);
+  --color-line: var(--sw-line);
+  --color-line-strong: var(--sw-line-strong);
+  --color-fg: var(--sw-fg);
+  --color-muted: var(--sw-muted);
+  --color-subtle: var(--sw-subtle);
+  --color-accent: var(--sw-accent);
+
+  /* Self-hosted, bundled with the crate — no CDN, no system-font fallback drift. */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Commit Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --sw-canvas: #fafafa;
+  --sw-surface: #ffffff;
+  --sw-raised: #f4f4f5;
+  --sw-line: #e4e4e7;
+  --sw-line-strong: #d4d4d8;
+  --sw-fg: #18181b;
+  --sw-muted: #52525b;
+  --sw-subtle: #8b8b94;
+  --sw-accent: #18181b;
+}
+
+.dark {
+  color-scheme: dark;
+  --sw-canvas: #09090b;
+  --sw-surface: #111113;
+  --sw-raised: #17171a;
+  --sw-line: #26262a;
+  --sw-line-strong: #36363b;
+  --sw-fg: #fafafa;
+  --sw-muted: #a1a1aa;
+  --sw-subtle: #71717a;
+  --sw-accent: #fafafa;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--sw-canvas);
+    color: var(--sw-fg);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Numbers in this console are counts, UUIDs, timestamps and durations: they
+     must never shift width between refreshes. */
+  table,
+  code,
+  pre,
+  kbd {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Tailwind v4 preflight no longer gives buttons a pointer, so interactive
+     elements opt in explicitly here instead of per component. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  select:not(:disabled),
+  summary,
+  a[href] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled='true'],
+  select:disabled {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--sw-accent) 24%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--sw-accent) 55%, transparent);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--sw-line-strong);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklab, var(--sw-line-strong) 70%, var(--sw-fg));
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--sw-line-strong) transparent;
+  }
+}
+
+/* Theme switching -------------------------------------------------------
+   The light/dark crossfade is driven by a View Transition so the whole
+   document swaps in one painted frame instead of one element at a time. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* While the theme class flips, per-element `transition-colors` must not run:
+   their 150ms tail is what made the swap look desynchronised. */
+html.sw-theme-switching *,
+html.sw-theme-switching *::before,
+html.sw-theme-switching *::after {
+  transition: none !important;
+}
+
+@utility sw-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@keyframes sw-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility sw-toast-in {
+  animation: sw-toast-in 140ms ease-out;
+}
+
+@keyframes sw-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@utility sw-fade-in {
+  animation: sw-fade-in 120ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-toast-in,
+  .sw-fade-in {
+    animation: none;
+  }
+}
