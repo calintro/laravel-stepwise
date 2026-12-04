@@ -4,7 +4,7 @@
 
 ![Stepwise Console](https://raw.githubusercontent.com/calintro/laravel-stepwise/main/docs/screenshot.png)
 
-> **Compatibility:** Tested against `laravel-rust 0.1.4` (`0.x` beta).
+> **Compatibility:** Tested against `laravel-rust 0.2.0` (`0.x` beta).
 
 ## Why Stepwise?
 
@@ -43,7 +43,7 @@ fn main() -> std::process::ExitCode {
 
 Open `/workflows` and the console is there.
 
-## What's Included in v0.1.0
+## What's Included
 
 - **Run listing** with a unified live status bar and filters by **status**, **workflow name**,
   **`workflow_attributes`** (repeatable, such as `tenant=acme`), an **overdue** toggle, and a
