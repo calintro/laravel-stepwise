@@ -2,6 +2,7 @@
 name = "laravel-stepwise"
 version = "0.2.0"
 edition = "2024"
+rust-version = "1.99"
 description = "Operational web console for Laravel Rust Durable Workflows"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/calintro/laravel-stepwise"
@@ -15,6 +16,7 @@ include = [
     "/tests/**",
     "/Cargo.toml",
     "/README.md",
+    "/CHANGELOG.md",
     "/LICENSE-MIT",
     "/LICENSE-APACHE",
     "/THIRD-PARTY-LICENSES.txt",

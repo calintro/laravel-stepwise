@@ -118,6 +118,9 @@ changes.
   `version` in `Cargo.toml` and in `frontend/package.json` (run
   `npm version <X.Y.Z> --no-git-tag-version` in `frontend/` so `package-lock.json` follows).
   Confirm the version with the user before bumping. A patch upgrade needs no Stepwise release.
+- If the new `laravel-rust` raises its `rust-version`, raise Stepwise's `rust-version` in
+  `Cargo.toml` and `MSRV` in `.github/workflows/ci.yml` to match.
+- Add an entry to `CHANGELOG.md`.
 
 ## 7. Summarize the Upgrade
 
