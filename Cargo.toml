@@ -1,6 +1,6 @@
 [package]
 name = "laravel-stepwise"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 description = "Operational web console for Laravel Rust Durable Workflows"
 license = "MIT OR Apache-2.0"
@@ -21,9 +21,9 @@ include = [
 ]
 
 [dependencies]
-laravel-rust = { version = "0.1.4", default-features = false }
-laravel_workflow = { package = "laravel-rust-workflow", version = "0.1.4", default-features = false }
-laravel_console = { package = "laravel-rust-console", version = "0.1.4", default-features = false }
+laravel-rust = { version = "0.2", default-features = false }
+laravel_workflow = { package = "laravel-rust-workflow", version = "0.2", default-features = false }
+laravel_console = { package = "laravel-rust-console", version = "0.2", default-features = false }
 form_urlencoded = "1"
 futures-util = { version = "0.3", default-features = false, features = ["std"] }
 serde = { version = "1", features = ["derive"] }
