@@ -23,7 +23,7 @@ include = [
 ]
 
 [dependencies]
-laravel-rust = { version = "0.2", default-features = false }
+laravel-rust = { version = "0.3", default-features = false }
 laravel_workflow = { package = "laravel-rust-workflow", version = "0.2", default-features = false }
 laravel_console = { package = "laravel-rust-console", version = "0.2", default-features = false }
 form_urlencoded = "1"
