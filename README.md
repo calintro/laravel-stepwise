@@ -4,7 +4,7 @@
 
 ![Stepwise Console](https://raw.githubusercontent.com/calintro/laravel-stepwise/main/docs/screenshot.png)
 
-> **Compatibility:** Tested against `laravel-rust 0.2.0` (`0.x` beta).
+> **Compatibility:** Tested against `laravel-rust 0.4.0` (`0.x` beta).
 
 ## Why Stepwise?
 
