@@ -8,6 +8,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Until 1.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** requires Laravel for Rust 0.4 (`laravel-rust`, `laravel-rust-workflow`, and
+  `laravel-rust-console` 0.4). Applications still on `laravel-rust` 0.2 should stay on
+  `laravel-stepwise` 0.2.
+- The console recognizes a CSRF token mismatch by the `X-CSRF-Error: token-mismatch` response
+  header, since Laravel for Rust 0.3 answers it with `403` instead of `419`.
+
+Stepwise's own API, routes, and configuration are unchanged.
+
 ## [0.2.0] - 2026-12-03
 
 ### Changed

@@ -103,6 +103,8 @@ export async function loadBootstrap(): Promise<StepwiseBootstrap> {
   }
 }
 
+const CSRF_TOKEN_MISMATCH = 'csrf_token_mismatch';
+
 export class ApiError extends Error {
   readonly status: number;
   readonly code: string;
@@ -180,6 +182,8 @@ async function rawRequest<T>(
     } catch {
       // non-JSON error body -> keep status text
     }
+    // Laravel answers a missing or stale CSRF token with a 403 and this header.
+    if (response.headers.get('X-CSRF-Error') === 'token-mismatch') code = CSRF_TOKEN_MISMATCH;
     throw new ApiError(message, response.status, code);
   }
 
@@ -242,6 +246,9 @@ export const ENVIRONMENT_LABELS: Record<string, string> = {
 
 export function describeError(error: unknown, readOnly: boolean): string {
   if (error instanceof ApiError) {
+    if (error.code === CSRF_TOKEN_MISMATCH) {
+      return 'CSRF token mismatch — your session token expired. Reload the page and retry the action.';
+    }
     switch (error.status) {
       case 0:
         return 'Network error — could not reach the console API. Check that the host application is running and that the Stepwise route is registered.';
@@ -253,8 +260,6 @@ export function describeError(error: unknown, readOnly: boolean): string {
           : 'Forbidden — Stepwise is disabled or unauthorized in this environment. Enable it in your Stepwise config (it is denied in production by default).';
       case 404:
         return 'Not found — the run may have been purged or the console route is not registered.';
-      case 419:
-        return 'CSRF token mismatch (419) — your session token expired. Reload the page and retry the action.';
       case 422:
         return `Validation failed — ${error.message}`;
       default:
